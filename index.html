@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraná Agro: O Celeiro do Brasil</title>
+    <style>
+        /* Variáveis de Cores - Modo Claro (Padrão) */
+        :root {
+            --primary: #004b23;
+            --primary-light: #38b000;
+            --accent: #ffb703;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --bg-card: #ffffff;
+            --clay: #b56576;
+            --text-main: #212529;
+            --text-muted: #4a4a4a;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Variáveis de Cores - Modo Escuro */
+        [data-theme="dark"] {
+            --primary: #1b4332;
+            --primary-light: #52b788;
+            --accent: #ffca3a;
+            --dark: #f8f9fa;
+            --light: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #f4f4f4;
+            --text-muted: #cdcdcd;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            font-size: 16px; 
+            transition: font-size 0.2s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Barra de Acessibilidade Superior */
+        .accessibility-bar {
+            background-color: #111;
+            padding: 5px 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .acc-btn {
+            background: none;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 3px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .acc-btn:hover {
+            background-color: #333;
+            border-color: var(--accent);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header h1 span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,75,35,0.9) 0%, rgba(56,176,0,0.8) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Container Global */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Panorama */
+        .panorama-grid {
+            display: grid;
+            grid-template-columns: 1.21fr 0.79fr;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .panorama-grid { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 2rem; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+        }
+
+        .text-block p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-muted);
+        }
+
+        .highlight-box {
+            background-color: var(--primary);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 8px solid var(--accent);
+            transition: background-color 0.3s;
+        }
+
+        .coop-detail {
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .coop-detail strong {
+            color: var(--accent);
+        }
+
+        /* Abas de Setores */
+        .tabs-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 4rem;
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .tabs-menu {
+            display: flex;
+            background: var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .tab-content {
+            padding: 2.5rem;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content p {
+            color: var(--text-muted);
+        }
+
+        /* Dashboard Dinâmico */
+        .dashboard {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .dash-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .dash-layout { grid-template-columns: 1fr; }
+        }
+
+        .dash-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dash-selector {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid transparent;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .dash-selector:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .dash-selector.active {
+            border-color: var(--accent);
+            background: var(--primary);
+        }
+
+        .dash-display {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #adb5bd;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="accessibility-bar">
+        <button class="acc-btn" onclick="alterarFonte(1)" title="Aumentar Letra">A+</button>
+        <button class="acc-btn" onclick="alterarFonte(-1)" title="Diminuir Letra">A-</button>
+        <button class="acc-btn" id="theme-toggle" title="Alternar Modo Escuro/Claro">🌓 Alternar Tema</button>
+    </div>
+
+    <header>
+        <h1>🌾 Paraná<span>Agro</span></h1>
+        <nav>
+            <a href="#panorama">Panorama</a>
+            <a href="#setores">Setores</a>
+            <a href="#dados">Dados Interativos</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>A Força da Terra, o Futuro do Campo</h2>
+        <p>O Paraná é protagonista na produção de alimentos para o Brasil e o mundo. Unindo tecnologia de ponta, cooperativismo sólido e sustentabilidade, transformamos nossa terra roxa em sinônimo de fartura.</p>
+    </section>
+
+    <div class="container">
+        
+        <section id="panorama" class="panorama-grid">
+            <div class="text-block">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Gigante por Natureza</h2>
+                <p>O agronegócio é a principal engrenagem econômica do Estado do Paraná. Representando uma fatia massiva do PIB estadual, a produção agropecuária paranaense se destaca pela altíssima produtividade por hectare. Isso é fruto de uma combinação privilegiada de solos férteis (como a famosa terra roxa), clima favorável e uma cultura de inovação no campo.</p>
+                <p>Graças a uma malha logística estratégica, que conecta as regiões produtoras diretamente ao Porto de Paranaguá, o estado consegue escoar grãos e proteínas para os cinco continentes com extrema agilidade, competindo diretamente com grandes potências globais do setor.</p>
+                <p>Esse arranjo de sucesso é impulsionado por polos regionais integrados, onde a pesquisa científica e o empreendedorismo rural caminham juntos para assegurar safras recordes e processos ecologicamente eficientes ano após ano.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>O Modelo Cooperativista</h3>
+                <p style="margin-top: 0.8rem; opacity: 0.9; font-size: 0.95rem;">Diferente de outras regiões baseadas no latifúndio isolado, o sucesso do Paraná reside no associativismo. As cooperativas verticalizam a produção, industrializando o que sai do campo e dividindo os resultados diretamente com os produtores locais.</p>
+                
+                <div class="coop-detail">
+                    <p><strong>Coamo:</strong> Com sede em Campo Mourão, é a maior cooperativa agroindustrial da América Latina. Referência global, ela responde por uma fatia expressiva da recepção de grãos do país, oferecendo suporte técnico completo e forte capacidade de exportação de soja e milho.</p>
+                </div>
+
+                <div class="coop-detail">
+                    <p><strong>C.Vale:</strong> Baseada em Palotina, no Oeste paranaense, destaca-se pela diversificação. Além da forte atuação em grãos, tornou-se uma potência internacional na industrialização de proteínas, operando um dos maiores e mais modernos abatedouros de aves e peixes do continente.</p>
+                </div>
+
+                <div class="coop-detail">
+                    <p><strong>Lar Cooperativa:</strong> Com sede em Medianeira, possui um papel vital na avicultura e na suinocultura nacional. É reconhecida por sua robusta rede de fomento integrado, transformando pequenas propriedades familiares em unidades de alta tecnologia fornecedoras de alimentos para o mundo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="setores">
+            <h2 class="section-title">Pilares de Produção</h2>
+            
+            <div class="tabs-container">
+                <div class="tabs-menu">
+                    <button class="tab-btn active" onclick="openTab(event, 'graos')">Produção de Grãos</button>
+                    <button class="tab-btn" onclick="openTab(event, 'proteina')">Proteína Animal</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tecnologia')">Tecnologia & Sustentabilidade</button>
+                </div>
+
+                <div id="graos" class="tab-content active">
+                    <h3>Complexo Soja e Milho</h3>
+                    <p style="margin-top: 1rem;">O Paraná disputa anualmente o topo do ranking nacional na produção de grãos. A cultura da <strong>soja</strong> domina a safra de verão, enquanto o <strong>milho safrinha</strong> garante uma cobertura de solo rentável no inverno. Além destes, o estado se destaca na produção de trigo, alimentando a indústria panificadora de todo o país.</p>
+                </div>
+
+                <div id="proteina" class="tab-content">
+                    <h3>Liderança Absoluta em Avicultura</h3>
+                    <p style="margin-top: 1rem;">O estado é o maior produtor e exportador de <strong>carne de frango</strong> do Brasil, responsável por mais de 30% da produção nacional. O modelo de integração verticalizado garante controle de qualidade rigoroso e biosseguridade. A suinocultura e a bacia leiteira também expandem-se rapidamente nas regiões Oeste e Sudoeste.</p>
+                </div>
+
+                <div id="tecnologia" class="tab-content">
+                    <h3>Inovação e Extensão Rural</h3>
+                    <p style="margin-top: 1rem;">Drones, sensores de solo, plantio direto e inteligência artificial aplicada ao manejo de pragas fazem parte do dia a dia do produtor paranaense. O foco atual está na <strong>Sustentabilidade ESG</strong>, otimizando o uso de recursos hídricos e insumos biológicos para preservar as ricas bacias hidrográficas locais.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="dados">
+            <h2 class="section-title">Painel de Relevância Nacional</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">Selecione uma cultura ou produto abaixo para visualizar o impacto real da produção do Paraná a nível nacional.</p>
+            
+            <div class="dashboard">
+                <div class="dash-layout">
+                    <div class="dash-menu">
+                        <button class="dash-selector active" onclick="updateDash(this, 'soja')">🌱 Soja</button>
+                        <button class="dash-selector" onclick="updateDash(this, 'frango')">🍗 Carne de Frango</button>
+                        <button class="dash-selector" onclick="updateDash(this, 'milho')">🌽 Milho</button>
+                        <button class="dash-selector" onclick="updateDash(this, 'leite')">🥛 Leite</button>
+                    </div>
+                    <div class="dash-display">
+                        <h3 id="dash-title">Produção de Soja</h3>
+                        <div class="stat-number" id="dash-stat">2º Lugar</div>
+                        <p id="dash-desc">O Paraná se consolida firmemente como o segundo maior produtor de soja do Brasil. A safra anual ultrapassa rotineiramente a marca de 20 milhões de toneladas, abastecendo os mercados interno e externo (principalmente a Ásia).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ParanáAgro - Conteúdo Informativo sobre o Desenvolvimento Econômico e Sustentável do Campo.</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script>
+        // GERENCIAMENTO DO MODO ESCURO
+        const toggleButton = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+        }
+
+        toggleButton.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // ACESSIBILIDADE DE TAMANHO DA FONTE
+        let currentFontSize = 16;
+        function alterarFonte(direcao) {
+            const htmlElement = document.documentElement;
+            currentFontSize += direcao * 1;
+            
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 24) currentFontSize = 24;
+            
+            htmlElement.style.fontSize = currentFontSize + 'px';
+        }
+
+        // SELEÇÃO DE ABAS
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // INFORMAÇÕES DO DASHBOARD
+        const agroDados = {
+            soja: {
+                title: "Produção de Soja",
+                stat: "2º Maior Produtor",
+                desc: "O Paraná consolida-se firmemente como o segundo maior produtor de soja do Brasil. Com safras que frequentemente cruzam a barreira de 20 milhões de toneladas, a oleaginosa movimenta bilhões e sustenta a balança comercial através do complexo portuário."
+            },
+            frango: {
+                title: "Avicultura de Corte",
+                stat: "1º Lugar Absoluto",
+                desc: "Responsável por mais de um terço de toda a carne de frango exportada pelo Brasil. O Paraná possui o ecossistema de sanidade animal mais moderno do país, atendendo aos rigorosos mercados da Europa, Oriente Médio e Ásia."
+            },
+            milho: {
+                title: "Produção de Milho",
+                stat: "Destaque Safrinha",
+                desc: "O milho de segunda safra é vital para abastecer as cadeias de proteína animal do próprio estado. A alta tecnologia de sementes e o manejo integrado de pragas garantem volumosas colheitas de inverno."
+            },
+            leite: {
+                title: "Pecuária Leiteira",
+                stat: "Alta Produtividade",
+                desc: "Impulsionado pela região de Castro (Campos Gerais) e pelo Sudoeste, o Paraná detém algumas das maiores médias de produtividade por vaca do Brasil, com alto padrão de automação, ordenha mecânica e genética de ponta."
+            }
+        };
+
+        function updateDash(element, key) {
+            var selectors = document.getElementsByClassName("dash-selector");
+            for (var i = 0; i < selectors.length; i++) {
+                selectors[i].classList.remove("active");
+            }
+            element.classList.add("active");
+
+            document.getElementById("dash-title").innerText = agroDados[key].title;
+            document.getElementById("dash-stat").innerText = agroDados[key].stat;
+            document.getElementById("dash-desc").innerText = agroDados[key].desc;
+        }
+    </script>
+</body>
+</html>
